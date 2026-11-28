@@ -480,7 +480,7 @@
     },
     {
       "path": "manifests/sources-37.json",
-      "sha256": "8a7e8a7fc2f0254b352a55a7f875ea34388015bda57d048f1779e657f391fc8c"
+      "sha256": "904d46a9df0e8276f5f58991d866610621476f95512e4afa5095cd2cde884de5"
     },
     {
       "path": "guides/68-effectcraft-after-effects-pro.md",
@@ -488,7 +488,7 @@
     },
     {
       "path": "manifests/sources-38.json",
-      "sha256": "cb4e0bc234f83373be4f73b16099a4d9782c90b6641709302b7b3ffffad26364"
+      "sha256": "c46789bb56374133113a8d025a7b125ea3efa2bed56b885819b83e0822a4655f"
     },
     {
       "path": "guides/69-lightcraft-lightroom-pro.md",
@@ -496,7 +496,7 @@
     },
     {
       "path": "manifests/sources-39.json",
-      "sha256": "481d4471192084405e64b0d03c3eb761abefe823ea8474694637fcf1dc5644f7"
+      "sha256": "93840e79983b6320dbfd21bc3838b699196c248614a692a693a23b7721f111d7"
     },
     {
       "path": "authored/photocraft-photoshop-pro/SKILL.md",
