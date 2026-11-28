@@ -40,6 +40,3 @@ Each repo installs on its own; none needs a paid service, MCP subscription or AP
 From the Instagram carousel by @getintoai shared by the owner 25 November 2026: https://www.instagram.com/p/DgLSyhCE52l/ ("10 GitHub repositories to automate video editing with Claude"). The creator gates a file behind a comment keyword; per library rule the gate was not used and every repo was read from the slides and verified against its live repository the same day. The carousel's "edit videos with Claude" framing is loose: entries 3, 4 and 10 are tools or research code, not Claude skills, and are marked as such above. Entries 1 and 4 were already in this library's workflows before this carousel. No license over the creator's content is asserted.
 
 Checked: 25 November 2026.
-
-
-[exit code: 0]
