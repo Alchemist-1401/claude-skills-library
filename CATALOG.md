@@ -1,6 +1,6 @@
 # Skill catalog and usage guides
 
-69 entries. For local source intake, use README.md and prepare_library.py. Individual usage files are also readable in guides/.
+70 entries. For local source intake, use README.md and prepare_library.py. Individual usage files are also readable in guides/.
 
 
 ---
@@ -2185,3 +2185,21 @@ Owner-provided authored skill (ArtCraft craft series), shared through main on 26
 
 Checked: 26 November 2026.
 
+
+---
+
+# Claude design repos: top picks from the Chase AI video
+
+## When to use
+Seven extra free design repos from Chase AI's video "Watch This Before You Design Anything With Claude Again" (https://youtu.be/N-vO8lhdxS4): Awwwards + Jury (juliobsz/skills), Site Clone (cth9191/site-clone), React Bits (DavidHDev/react-bits), Awesome DESIGN.md (VoltAgent/awesome-design-md), Oil Motion (oil-oil/oil-motion), Animate (cth9191/animate) and Blender to Web (cth9191/blender-to-web). It also holds the video's rule: pick one lead design skill per project (existing site: Impeccable; new artistic site: Taste Skill; templates: Hallmark; award-grade: /awwwards). Never run two lead design skills on the same project.
+
+## How to use
+Read guides/70-claude-design-repos-top-picks.md and pick one tool for the task. Try a new design skill on a branch or copy first; these edit real UI code. Do not run any of them across Konsiar without reviewing the diff.
+
+## Setup and local intake
+Nothing is installed by adding this entry. Each repo's own setup is in the guide (for example `npx skills add juliobsz/skills -g` for Awwwards + Jury). React Bits is MIT + Commons Clause: fine inside Konsiar's own sites, not fine in a template pack you sell. Blender to Web shows no license on its repo page, so check its LICENSE file before reusing code.
+
+## Source and scope
+Video analysed 30 November 2026; every repo fact was checked on the repo's own page. Paid items from the video (SerpApi sponsor, Chase AI masterclass, React Bits Pro) and two niche Blender repos (AnyMachine, Blueprint) were left out.
+
+Checked: 30 November 2026.
