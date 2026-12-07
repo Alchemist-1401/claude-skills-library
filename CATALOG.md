@@ -1,6 +1,6 @@
 # Skill catalog and usage guides
 
-70 entries. For local source intake, use README.md and prepare_library.py. Individual usage files are also readable in guides/.
+72 entries. For local source intake, use README.md and prepare_library.py. Individual usage files are also readable in guides/.
 
 
 ---
@@ -2203,3 +2203,40 @@ Nothing is installed by adding this entry. Each repo's own setup is in the guide
 Video analysed 30 November 2026; every repo fact was checked on the repo's own page. Paid items from the video (SerpApi sponsor, Chase AI masterclass, React Bits Pro) and two niche Blender repos (AnyMachine, Blueprint) were left out.
 
 Checked: 30 November 2026.
+
+
+---
+
+# Claude animation skills: reels from one typed line, no footage
+
+## When to use
+Eleven Claude skills that render finished reel animations locally: 3D cartoon explainer, stick-figure, Kurzgesagt-style space, 3D map route, exploded view, low-poly, Minecraft voxel, line art and graph styles. Type one line, it renders on your Mac with three.js, GSAP and HyperFrames, checks the frame against Instagram's safe area, and the narrated styles ship a free local voice with no API key. Creates footage where AutoClip cuts existing footage.
+
+## How to use
+Read guides/71-claude-animation-skills.md. Install once (ffmpeg, Node 18+, Python), then call a skill by name, for example "/map-route home to the gym, 2.8 km". Works as plain skills, so free-tier Claude can use them as pasted context too.
+
+## Setup and local intake
+Setup is in the guide (git clone plus install.sh, or the Claude Code plugin marketplace). Nothing is installed by adding this entry. Review generated code before running it.
+
+## Source and scope
+Source: https://github.com/artemnovitckii/claude-animation-skills (MIT, 2.1k stars). Demos: novitckii.com/resources/animation-skills. No paid services required.
+
+Checked: 7 December 2026.
+
+---
+
+# GPT-SoVITS: few-shot voice cloning, local
+
+## When to use
+Clone a voice from about one minute of audio (or 5 seconds zero-shot) and generate speech in English, Japanese, Korean, Cantonese or Chinese. Runs locally with a WebUI, MIT, free. The voice layer for a Jarvis-style assistant and for narrated reels from entry 71.
+
+## How to use
+Read guides/72-gpt-sovits.md. Only clone voices with the owner's explicit permission.
+
+## Setup and local intake
+Python project with WebUI and a Train in Colab option; several GB of models on first run. Setup is in the guide. Nothing is installed by adding this entry.
+
+## Source and scope
+Source: https://github.com/bilibili/GPT-SoVITS (MIT, 64k stars). Keep cloned voices private to projects the voice owner approved.
+
+Checked: 7 December 2026.
