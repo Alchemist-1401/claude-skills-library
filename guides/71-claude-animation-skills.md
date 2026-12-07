@@ -17,7 +17,7 @@ Eleven Claude skills that make finished reel animations with no footage. You typ
 - /kurzgesagt: flat-vector space scenes.
 
 ## When to use
-Reels, TikToks and Shorts made from an idea instead of footage. Pairs with AutoClip (entry: autoclip guide) which cuts existing footage; this one creates the footage. Rendering uses three.js, GSAP and HyperFrames, the engine already recommended for Vox-style motion graphics.
+Reels, TikToks and Shorts made from an idea instead of footage. Pairs with entry 73 (AutoClip), which cuts existing footage; this one creates the footage. Rendering uses three.js, GSAP and HyperFrames, the engine already recommended for Vox-style motion graphics.
 
 ## Setup
 Needs macOS or Linux with ffmpeg, Node.js 18+ and Python 3.9+. The narrated skills (/stick-figure, /zach-d-films) need Python 3.10-3.13 and about 1 GB of models, downloaded once:
