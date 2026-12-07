@@ -1,6 +1,6 @@
 # Skill catalog and usage guides
 
-72 entries. For local source intake, use README.md and prepare_library.py. Individual usage files are also readable in guides/.
+74 entries. For local source intake, use README.md and prepare_library.py. Individual usage files are also readable in guides/.
 
 
 ---
@@ -2238,5 +2238,42 @@ Python project with WebUI and a Train in Colab option; several GB of models on f
 
 ## Source and scope
 Source: https://github.com/bilibili/GPT-SoVITS (MIT, 64k stars). Keep cloned voices private to projects the voice owner approved.
+
+Checked: 7 December 2026.
+
+
+---
+
+# AutoClip: open-source OpusClip, local reel cutting
+
+## When to use
+Turn long videos, links or livestream replays into ready-to-post vertical clips with speaker tracking, captions, covers, titles and publish copy, all local with zero subscription. Ships an MCP server so an agent can drive it, and an AI Style Cloner that turns any viral reference clip into a reusable brand template. Cuts existing footage where entry 71 creates footage.
+
+## How to use
+Read guides/73-autoclip.md. Desktop app from the repo; offline mode with Ollama plus Whisper.
+
+## Setup and local intake
+Setup is in the guide. Nothing is installed by adding this entry.
+
+## Source and scope
+Source: https://github.com/zhouxiaoka/autoclip (MIT, 19k stars). Approved 30 November 2026.
+
+Checked: 7 December 2026.
+
+---
+
+# Orca: a fleet of coding bots on your own subscription
+
+## When to use
+Open-source agent IDE: bots you can task from Slack, Linear, GitHub or your phone that come back with tested PRs, parallel worktrees, agent orchestration, schedules and triggers, and a mobile app that pings you when an agent needs you.
+
+## How to use
+Read guides/74-orca.md. The app is free (MIT) but bots run on your own agent subscription; with only free-tier Claude this stays parked until a subscription returns.
+
+## Setup and local intake
+Desktop, mobile and remote server from orca.dev or the repo releases. Nothing is installed by adding this entry.
+
+## Source and scope
+Source: https://github.com/stablyai/orca (MIT, 146k stars, YC-backed). Approved 30 November 2026. Bots open real PRs: review before merging.
 
 Checked: 7 December 2026.
