@@ -9,14 +9,16 @@ do it) and from authored/. Optional private extras go in local-parts/SKILL/PART/
 Standard library only. Runs no upstream code, installs nothing, uploads nothing.
 """
 from pathlib import Path, PurePosixPath
-import argparse, hashlib, json, re, shutil, subprocess, sys, tempfile, zipfile
+import argparse, hashlib, json, re, shutil, subprocess, sys, tarfile, tempfile, zipfile
 
 MARKER = '.built-by-build_skills'
 ZIP_FILE_LIMIT = 200          # claude.ai refuses larger zips
+ZIP_OPEN_BYTES = 30_000_000   # documented ceiling for a skill, unpacked
+ARCHIVE_NAMES = ('.zip', '.skill', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z', '.rar', '.whl')
 ZIP_TARGET = 190              # pack down to this, leaving headroom
 PACK_VOLUME_BYTES = 1_500_000
 SKIP_DIRS = {'.claude-plugin', '.codex-plugin', '__pycache__', '.git', 'node_modules'}
-SKIP_FILES = {'.DS_Store', 'plugin.json', 'marketplace.json'}
+SKIP_FILES = {'plugin.json', 'marketplace.json'}
 
 UNPACK = r'''#!/usr/bin/env python3
 """Restore packed files. Usage: python3 unpack.py DEST [part ...]
@@ -119,6 +121,31 @@ def apply_removals(text, rules, label):
     return text
 
 
+def expand_archive(target, rule, label):
+    """Uploads may not carry an archive: write its files out and point the script that used it at them."""
+    archive = target / rule['archive']
+    with tarfile.open(archive, 'r:gz') as handle:
+        for member in handle.getmembers():
+            if member.isdir():
+                continue
+            path = PurePosixPath(member.name)
+            if not member.isfile() or path.is_absolute() or '..' in path.parts:
+                raise SystemExit('%s: unsafe archive member %s' % (label, member.name))
+            if path.name.startswith('.'):
+                continue
+            out = target / rule['to'] / str(path)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(handle.extractfile(member).read())
+    archive.unlink()
+    script = target / rule['script']
+    text = script.read_text(encoding='utf-8')
+    for old, new in rule['replace']:
+        if text.count(old) != 1:
+            raise SystemExit('%s: expected once in %s: %s' % (label, rule['script'], old))
+        text = text.replace(old, new)
+    script.write_text(text, encoding='utf-8')
+
+
 def copy_part(source, target, part, part_names, removals):
     if source.is_file():
         files = [(source, PurePosixPath('GUIDE.md'))]
@@ -127,6 +154,8 @@ def copy_part(source, target, part, part_names, removals):
         for path in sorted(source.rglob('*')):
             rel = path.relative_to(source)
             if not path.is_file() or path.is_symlink() or path.name in SKIP_FILES or path.suffix == '.pyc':
+                continue
+            if any(piece.startswith('.') for piece in rel.parts):
                 continue
             if SKIP_DIRS.intersection(rel.parts) or rel.parts[-2:] == ('hooks', 'hooks.json'):
                 continue
@@ -172,8 +201,10 @@ def build_skill(root, library, out, name, parts, common, sources, local_parts):
     if fields.get('name') != name or not re.fullmatch(r'[a-z0-9-]{1,64}', name):
         raise SystemExit(name + ': frontmatter name must match the folder')
     description = fields.get('description', '')
-    if not 0 < len(description) <= 1024 or re.search(r'<[^>]*>', description):
-        raise SystemExit('%s: description must be 1-1024 characters without tags (%d)' % (name, len(description)))
+    if 'claude' in name or 'anthropic' in name:
+        raise SystemExit(name + ': uploads reserve the words claude and anthropic')
+    if not 0 < len(description) <= 1024 or re.search(r'[<>$]', description):
+        raise SystemExit('%s: description must be 1-1024 characters without < > or $ (%d)' % (name, len(description)))
 
     folder = out / 'claude-code' / name
     folder.mkdir(parents=True)
@@ -204,7 +235,9 @@ def build_skill(root, library, out, name, parts, common, sources, local_parts):
         if not source.exists():
             raise SystemExit('%s: missing source for %s: %s' % (name, part['name'], source))
         copy_part(source, folder / 'parts' / part['name'], part['name'], part_names, part.get('remove'))
-        change = ' Edited: %s.' % part['remove']['why'] if part.get('remove') else ''
+        if part.get('expand'):
+            expand_archive(folder / 'parts' / part['name'], part['expand'], part['name'])
+        change = ''.join(' Edited: %s.' % part[key]['why'] for key in ('remove', 'expand') if part.get(key))
         notes.append('- `%s`: %s.%s' % (part['name'], origin, change))
 
     for entry in sorted(entries):
@@ -221,6 +254,33 @@ def build_skill(root, library, out, name, parts, common, sources, local_parts):
               'This build is for personal use. Check each licence before passing it on.', ''] + notes
     (folder / 'NOTICE.md').write_text('\n'.join(notice) + '\n', encoding='utf-8')
     return folder
+
+
+def check_upload(archive, name):
+    """Refuse to hand over a zip that claude.ai could reject."""
+    problems = []
+    with zipfile.ZipFile(archive) as handle:
+        infos = handle.infolist()
+        if handle.testzip():
+            problems.append('corrupt entry')
+        if len(infos) > ZIP_FILE_LIMIT:
+            problems.append('%d files' % len(infos))
+        if sum(i.file_size for i in infos) > ZIP_OPEN_BYTES:
+            problems.append('over 30 MB unpacked')
+        entries = [i.filename for i in infos if i.filename.rsplit('/', 1)[-1].lower() == 'skill.md']
+        if entries != [name + '/SKILL.md']:
+            problems.append('needs exactly one SKILL.md, in %s/' % name)
+        if len({i.filename.lower() for i in infos}) != len(infos):
+            problems.append('two names differ only by case')
+        for info in infos:
+            pieces = info.filename.split('/')
+            if pieces[0] != name or any(p in ('', '..') or p.startswith('.') for p in pieces) or not info.filename.isascii():
+                problems.append('unsafe or hidden path ' + info.filename)
+            magic = handle.read(info)[:4]
+            if info.filename.lower().endswith(ARCHIVE_NAMES) or magic == b'PK\x03\x04' or magic[:2] == b'\x1f\x8b':
+                problems.append('archive inside: ' + info.filename)
+    if problems:
+        raise SystemExit('%s: not uploadable: %s' % (name, '; '.join(problems[:5])))
 
 
 def make_upload(folder, out, name):
@@ -290,6 +350,7 @@ def make_upload(folder, out, name):
                 info.external_attr = (0o755 if path.stat().st_mode & 0o111 else 0o644) << 16
                 info.compress_type = zipfile.ZIP_DEFLATED
                 handle.writestr(info, path.read_bytes())
+        check_upload(archive, name)
     return len(files), len(staged), archive.stat().st_size, len(packed)
 
 

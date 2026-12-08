@@ -18,7 +18,9 @@ python3 build_skills.py
 It prepares `library/` first if you do not have it (that step needs the internet), then writes:
 
 - `dist/claude-code/<name>/`: complete skill folders. Copy the ones you want into `~/.claude/skills/`.
-- `dist/upload/<name>.zip`: for claude.ai (Customize, then Skills or Plugins), which also makes them available in Chat and Cowork. Each zip is kept within the 200-file limit; where a skill is larger, big text folders are packed and the skill unpacks them when needed.
+- `dist/upload/<name>.zip`: for the Claude desktop app or claude.ai (Plugins, then Add, then Upload plugin; several zips can be chosen at once), which also makes them available in Chat and Cowork. Skills need code execution turned on. Each zip is kept within the 200-file limit; where a skill is larger, big text folders are packed and the skill unpacks them when needed.
+
+The build stops if a zip would break an upload rule: more than 200 files or 30 MB unpacked, an archive or hidden file inside, more than one SKILL.md, or a bad name or description.
 
 Rebuild with `python3 build_skills.py --replace`. Build one with `--only web-design`.
 

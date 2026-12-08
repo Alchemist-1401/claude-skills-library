@@ -20,7 +20,7 @@
    {"name": "ios-hig-design", "from": "library", "path": "54-wondelai-book-frameworks-pack/ios-hig-design"},
    {"name": "steve-jobs-design-review", "from": "library", "path": "54-wondelai-book-frameworks-pack/steve-jobs-design-review"},
    {"name": "create-website", "from": "library", "path": "54-wondelai-book-frameworks-pack/create-website"},
-   {"name": "web-artifacts-builder", "from": "library", "path": "55-anthropic-official-skills-pack/skills/web-artifacts-builder"},
+   {"name": "web-artifacts-builder", "from": "library", "path": "55-anthropic-official-skills-pack/skills/web-artifacts-builder", "expand": {"archive": "scripts/shadcn-components.tar.gz", "to": "shadcn-components", "script": "scripts/init-artifact.sh", "replace": [["COMPONENTS_TARBALL=\"$SCRIPT_DIR/shadcn-components.tar.gz\"", "COMPONENTS_DIR=\"$SCRIPT_DIR/../shadcn-components\""], ["if [ ! -f \"$COMPONENTS_TARBALL\" ]; then", "if [ ! -d \"$COMPONENTS_DIR\" ]; then"], ["shadcn-components.tar.gz not found in script directory", "shadcn-components folder not found (if packed, run unpack.py first)"], ["echo \"   Expected location: $COMPONENTS_TARBALL\"", "echo \"   Expected location: $COMPONENTS_DIR\""], ["tar -xzf \"$COMPONENTS_TARBALL\" -C src/", "cp -R \"$COMPONENTS_DIR/.\" src/"]], "why": "the component archive is shipped as plain files, and init-artifact.sh copies them instead of unpacking it"}},
    {"name": "webapp-testing", "from": "library", "path": "38-anthropic-frontend-design-and-webapp-testing/skills/webapp-testing"},
    {"name": "text-fx-cookbook", "from": "authored", "path": "text-fx-cookbook"}
   ],
