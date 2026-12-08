@@ -2,6 +2,10 @@
 
 One public home for 69 curated skill entries, individual usage guides and eight separate project references. Some entries contain several skills. Adding a skill here does not install or run it on your device.
 
+## One command per category
+
+Fourteen combined skills gather the library by job (`/web-design`, `/reel`, `/graphics`, `/coding` and so on), so one command replaces many. See [combined/CATALOGUE.md](combined/CATALOGUE.md) for the full categorized list and [combined/README.md](combined/README.md) to build them with `python3 build_skills.py`.
+
 ## Start with Claude
 
 Give Claude this repository link and say:
