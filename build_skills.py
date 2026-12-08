@@ -6,6 +6,7 @@ Claude Code (OUT/claude-code/NAME) and one zip per skill for claude.ai (OUT/uplo
 
 Parts are copied from the prepared library (run prepare_library.py first, or let this script
 do it) and from authored/. Optional private extras go in local-parts/SKILL/PART/.
+One named like a public part replaces it.
 Standard library only. Runs no upstream code, installs nothing, uploads nothing.
 """
 from pathlib import Path, PurePosixPath
@@ -213,6 +214,10 @@ def build_skill(root, library, out, name, parts, common, sources, local_parts):
     extras = []
     if local_parts and (local_parts / name).is_dir():
         extras = [{'name': p.name, 'from': 'local', 'path': str(p)} for p in sorted((local_parts / name).iterdir()) if p.is_dir()]
+    # A local part with the name of a public one takes its place.
+    local = {p['name']: p for p in extras}
+    parts = [local.pop(p['name'], p) for p in parts]
+    extras = list(local.values())
     part_names = {p['name'] for p in parts + extras}
     if len(part_names) != len(parts) + len(extras):
         raise SystemExit(name + ': duplicate part name')

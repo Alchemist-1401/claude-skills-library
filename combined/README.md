@@ -24,7 +24,7 @@ The build stops if a zip would break an upload rule: more than 200 files or 30 M
 
 Rebuild with `python3 build_skills.py --replace`. Build one with `--only web-design`.
 
-Private extras that must not be public go in `local-parts/<skill>/<part>/` (ignored by git) and are added at build time.
+Private extras that must not be public go in `local-parts/<skill>/<part>/` (ignored by git) and are added at build time. One with the same name as a public part replaces it.
 
 ## Change a combined skill
 
