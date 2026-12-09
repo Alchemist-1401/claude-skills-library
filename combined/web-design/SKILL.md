@@ -70,6 +70,7 @@ Open one when the task needs it. It advises; the lead decides.
 | People are confused: affordances, feedback, mental model | `design-everyday-things` |
 | Buttons, toggles, loading, empty and success states | `microinteractions` |
 | Gestures, drag, swipe, springs, fluid motion on the web | `apple-design` |
+| Production animation in React or JavaScript: springs, gestures, enter/exit, scroll-linked, layout | `motion` |
 | Animating React or Vue components (Radix, Base UI, shadcn) | `animate-ui`, if this build includes it |
 | A named text effect | `text-fx-cookbook` (only when the effect is wanted) |
 | Awwwards-level ambition | `top-design` |
