@@ -1,10 +1,10 @@
 # Skills by category: one command each
 
-14 commands cover 217 skills from 61 of the 74 library entries. The other 13, and the one entry that is only partly inside (28), are listed at the end with the reason. "Entry" is the number of the guide in `guides/`.
+14 commands cover 218 skills from 62 of the 75 library entries. The other 13, and the one entry that is only partly inside (28), are listed at the end with the reason. "Entry" is the number of the guide in `guides/`.
 
 | Command | For | Skills inside |
 |---|---|---|
-| `/web-design` | Web and interface design | 20 |
+| `/web-design` | Web and interface design | 21 |
 | `/reel` | Reels and short video | 36 |
 | `/graphics` | Graphics, photo and figures | 9 |
 | `/social` | Instagram and social content | 17 |
@@ -39,6 +39,7 @@ A few skills sit in two commands where both need them (for example `ig-reel` in 
 | web-typography | Chooses, pairs and sets typefaces. | 54 |
 | ux-heuristics | Usability review by established heuristics. | 54 |
 | microinteractions | The small states: triggers, feedback, loops. | 54 |
+| motion | Production animation for React and JavaScript (motion.dev, MIT): springs, gestures, enter/exit, scroll-linked, layout. | 75 |
 | design-everyday-things | Why something confuses people: affordances, signifiers, feedback. | 54 |
 | top-design | Thinking for immersive, award-level sites. | 54 |
 | ios-hig-design | Native iPhone and iPad design to Apple guidelines. | 54 |
