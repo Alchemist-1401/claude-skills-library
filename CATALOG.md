@@ -2279,6 +2279,6 @@ Source: https://github.com/stablyai/orca (MIT, 146k stars, YC-backed). Approved 
 Checked: 7 December 2026.
 
 
-## Motion - animation library for React and JavaScript
+# Motion - animation library for React and JavaScript
 
 Motion (motion.dev, formerly Framer Motion): the MIT-licensed production animation library for React and plain JavaScript. Springs, gestures, enter/exit, scroll-linked and layout transitions. Free; Motion+ is an optional paid add-on. Guide: `guides/75-motion.md`. Built into `/web-design` as the `motion` part. Source: https://github.com/motiondivision/motion
