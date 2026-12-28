@@ -21,6 +21,6 @@ React import: `import { motion } from "motion/react"`. Docs: https://motion.dev
 
 ## In this library
 
-Original authored skill text at `authored/motion/`, built into the `/web-design` combined skill as the `motion` part. See `combined/README.md` for how builds work.
+Original authored skill text at `authored/motion/`.
 
 Checked: 2026-12-08
